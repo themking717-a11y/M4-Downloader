@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b14">
+<title>M4 Downloader</title>
+<style>
+:root{--blue:#00a9ff;--cyan:#53d8ff;--red:#ed174c;--bg:#050b14;--panel:#0b1727;--muted:#a9b8c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102d50 0,#050b14 52%,#02050a 100%);color:#f7fbff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #087fc7;background:#03070d;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(18px,3vw,27px);font-style:italic;letter-spacing:1px}.mark{width:42px;height:42px;border:2px solid #dbeeff;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff 0 25%,#168bd5 0 50%,#fff 0 75%,#168bd5 0);color:#07111d;font-size:12px;font-weight:900;box-shadow:0 0 15px #008cff}.brand span{background:linear-gradient(100deg,#168cff,#fff 48%,#ed174c);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:24px;color:#d9e8f7;font-size:14px}nav a{color:inherit;text-decoration:none}
+main{max-width:1050px;margin:0 auto;padding:58px 22px 35px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(38px,8vw,76px);font-weight:950;font-style:italic;line-height:1;margin:13px 0;background:linear-gradient(100deg,#168cff,#fff 52%,#e9f4ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 25px #0879ca55}
+.sub{font-size:clamp(17px,3vw,24px);font-weight:bold;margin:10px 0}.desc{color:var(--muted);margin:0 auto 32px;max-width:560px;line-height:1.6}
+.download-box{display:flex;gap:0;max-width:800px;margin:0 auto 22px;padding:6px;border-radius:18px;background:linear-gradient(110deg,#078fe8,#dcefff 48%,#ed174c);box-shadow:0 0 28px #008cff55}
+.download-box input{flex:1;min-width:0;border:0;outline:0;border-radius:13px 0 0 13px;padding:18px 16px;font-size:16px;color:#102033;background:#f7fbff}
+button{cursor:pointer;border:0;font-weight:800}.download-btn{padding:0 24px;border-radius:0 13px 13px 0;background:linear-gradient(110deg,#071b32,#05080d 60%,#182b43);color:white;font-size:15px;border-left:3px solid #168fff;white-space:nowrap}
+.download-btn:hover,.platform:hover,.quality:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.platforms{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 35px}.platform{background:#081522;border:1px solid #078ee7;color:#f4f9ff;border-radius:30px;padding:12px 20px;box-shadow:0 0 12px #008cff33;font-weight:bold}
+h2{font-size:19px;font-style:italic;margin:0 0 16px}.qualities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:auto}
+.quality{background:linear-gradient(145deg,#0d1d30,#03070d);border:1px solid #087fc7;border-radius:15px;padding:19px 12px;color:white;box-shadow:inset 0 0 15px #008cff22}.quality strong{display:block;font-size:26px}.quality small{color:#b9cce0}.quality.active{border:2px solid #21baff;box-shadow:0 0 20px #008cff88}
+.status{min-height:48px;margin:22px auto 0;max-width:780px;color:#c4d7e8;font-size:14px;line-height:1.5}.note{max-width:780px;margin:20px auto 0;text-align:left;background:#0b1727;border:1px solid #183d5c;border-radius:12px;padding:15px;color:#b9cadb;font-size:13px;line-height:1.6}.note b{color:#fff}
+footer{border-top:1px solid #087fc7;margin-top:28px;padding:22px 15px;text-align:center;color:#8fa6bd;font-size:13px}
+@media(max-width:620px){header{height:65px;padding:0 4%}nav{display:none}main{padding-top:42px}.download-box{display:grid;gap:5px;background:none;box-shadow:none;padding:0}.download-box input{border-radius:12px;padding:17px;border:2px solid #168fff}.download-btn{border-radius:12px;padding:17px;border:1px solid #168fff}.qualities{gap:8px}.quality{padding:15px 5px}.quality strong{font-size:21px}.quality small{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">M4</div><span>M4 DOWNLOADER</span></div>
+  <nav><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a></nav>
+</header>
+<main id="home">
+  <div class="eyebrow">FAST • SIMPLE • RESPONSIVE</div>
+  <h1>M4 DOWNLOADER</h1>
+  <div class="sub">Download videos easily</div>
+  <p class="desc">A clean video-saving tool for direct media links you own or have permission to download.</p>
+  <form class="download-box" id="downloadForm">
+    <input id="videoUrl" type="url" placeholder="Paste a direct video file URL (.mp4, .webm…)" aria-label="Video URL" required>
+    <button class="download-btn" type="submit">⬇ DOWNLOAD</button>
+  </form>
+  <div class="platforms" aria-label="Supported link types">
+    <button class="platform" type="button" data-hint="Paste a direct video-file link from a source that allows downloading.">▶ Video URL</button>
+    <button class="platform" type="button" data-hint="Social-media page links need an official download/export option or an authorized integration.">◎ Instagram</button>
+    <button class="platform" type="button" data-hint="Use the platform's own download or export feature where available.">f Facebook</button>
+  </div>
+  <h2>Select preferred quality</h2>
+  <div class="qualities">
+    <button class="quality" type="button" data-quality="720p"><strong>720p</strong><small>HD</small></button>
+    <button class="quality active" type="button" data-quality="1080p"><strong>1080p</strong><small>Full HD</small></button>
+    <button class="quality" type="button" data-quality="1440p"><strong>1440p</strong><small>2K</small></button>
+  </div>
+  <div class="status" id="status" role="status">Choose a quality and paste a direct video-file URL to begin.</div>
+  <section class="note" id="features">
+    <b>Important:</b> This starter version downloads direct video files only. A YouTube, Instagram, or Facebook page URL cannot be converted by this static website. For those services, use their official download/export options or an authorized API. The quality selector is a preference display; it cannot increase a video's original resolution.
+  </section>
+  <section class="note" id="about"><b>About M4 Downloader:</b> A mobile-friendly starter website. Only download content you own or have permission to save, and respect each platform's terms.</section>
+</main>
+<footer>© <span id="year"></span> M4 Downloader · Built for mobile and desktop</footer>
+<script>
+const statusEl=document.getElementById('status');
+let selectedQuality='1080p';
+document.querySelectorAll('.quality').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.quality').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active'); selectedQuality=btn.dataset.quality;
+  statusEl.textContent='Preferred quality: '+selectedQuality+'. Note: the original file determines its actual resolution.';
+}));
+document.querySelectorAll('.platform').forEach(btn=>btn.addEventListener('click',()=>statusEl.textContent=btn.dataset.hint));
+document.getElementById('downloadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const raw=document.getElementById('videoUrl').value.trim();
+  let url;
+  try{url=new URL(raw)}catch{statusEl.textContent='Please enter a valid video-file URL.';return}
+  if(!['http:','https:'].includes(url.protocol)){statusEl.textContent='Only secure web links (HTTP/HTTPS) are supported.';return}
+  const ext=url.pathname.split('.').pop().toLowerCase();
+  if(!['mp4','webm','mov','m4v','ogg'].includes(ext)){statusEl.textContent='This looks like a webpage, not a direct video file. Paste a direct .mp4, .webm, .mov or .m4v link.';return}
+  statusEl.textContent='Opening the direct video file. Your browser or the source server controls whether it downloads or plays.';
+  const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.download='';document.body.appendChild(a);a.click();a.remove();
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
